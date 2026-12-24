@@ -1,0 +1,181 @@
+/* Original Auddy backgrounds anchor the new pages in the existing identity. */
+:where(.auddy-site) .auddy-page-H .auddy-homehero {
+  position: relative;
+  isolation: isolate;
+}
+:where(.auddy-site) .auddy-page-H .auddy-homehero::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: url('../images/brand-grey.webp') center / cover no-repeat;
+  opacity: 0.8;
+}
+:where(.auddy-site) .auddy-page-H .auddy-homehero .auddy-serviceart {
+  mix-blend-mode: multiply;
+}
+:where(.auddy-site) .auddy-editionhero {
+  display: grid;
+  isolation: isolate;
+  position: relative;
+  align-items: center;
+  padding: clamp(2rem, 5.5vw, 5.4rem) clamp(1.25rem, 4.5vw, 4.5rem);
+  background: #fafafb url('../images/brand-grey.webp') center / cover no-repeat;
+}
+:where(.auddy-site) .auddy-editionhero.auddy-has-art {
+  grid-template-columns: minmax(0, 1.13fr) minmax(0, 0.87fr);
+  gap: clamp(1.25rem, 4vw, 3.8rem);
+}
+:where(.auddy-site) .auddy-editionhero h1 {
+  font-size: clamp(2.55rem, 4.4vw, 4.85rem);
+  max-width: 22ch;
+  line-height: 1.02;
+  margin: 0.2em 0 0.3em;
+  overflow-wrap: break-word;
+}
+:where(.auddy-site) .auddy-editionhero .auddy-lead {
+  font-size: clamp(1rem, 1.32vw, 1.23rem);
+  max-width: 59ch;
+  margin: 0;
+}
+:where(.auddy-site) .auddy-editionhero img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 23rem;
+  object-fit: contain;
+  border-radius: 0.5rem;
+}
+:where(.auddy-site) .auddy-extension .auddy-section > h2 {
+  max-width: 31ch;
+  margin-bottom: 0.55em;
+}
+:where(.auddy-site) .auddy-extension .auddy-section > p {
+  max-width: 76ch;
+}
+:where(.auddy-site) .auddy-extension article img,
+:where(.auddy-site) .auddy-extension .auddy-section img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+:where(.auddy-site) .auddy-extension main a:not([class]) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+:where(.auddy-site) .auddy-extension .auddy-links {
+  align-items: center;
+}
+:where(.auddy-site) .auddy-extension .auddy-panel {
+  padding: clamp(1rem, 2vw, 1.7rem);
+  background: #f4f6f9;
+  border: 1px solid #e1e5ec;
+  border-radius: 0.45rem;
+}
+:where(.auddy-site) .auddy-extension .auddy-section h3 {
+  line-height: 1.16;
+}
+:where(.auddy-site) .auddy-extension .auddy-section h3 + p {
+  margin-top: 0.45rem;
+}
+:where(.auddy-site) .auddy-extension .auddy-section iframe {
+  border: 0;
+  max-width: 100%;
+}
+:where(.auddy-site) .auddy-extension .auddy-section ul {
+  padding-left: 1.3rem;
+}
+:where(.auddy-site) .auddy-extension .auddy-section li + li {
+  margin-top: 0.5em;
+}
+:where(.auddy-site) .auddy-booking-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+:where(.auddy-site) .auddy-booking-prompts {
+  margin-block: 1.4rem;
+}
+:where(.auddy-site) .auddy-booking-prompts li {
+  line-height: 1.5;
+}
+:where(.auddy-site) .auddy-calendar {
+  min-width: 0;
+  border: 1px solid var(--auddy-line);
+  background: white;
+  border-radius: 0.65rem;
+  overflow: hidden;
+}
+:where(.auddy-site) .auddy-calendar iframe {
+  width: 100%;
+  display: block;
+  height: 680px;
+}
+:where(.auddy-site) .auddy-calendar p {
+  margin: 0.6rem 1.1rem;
+  font-size: 0.9rem;
+}
+:where(.auddy-site) .auddy-calendar p:last-child {
+  margin-bottom: 1rem;
+}
+:where(.auddy-site) .auddy-ad-routes,
+:where(.auddy-site) .auddy-page-H .auddy-closing {
+  background: #111f3b url('../images/brand-navy.webp') center / cover;
+  color: white;
+}
+:where(.auddy-site) .auddy-ad-routes {
+  padding-inline: clamp(1.25rem, 4.5vw, 4rem);
+  margin-block-end: 2rem;
+}
+:where(.auddy-site) .auddy-ad-routes h2,
+:where(.auddy-site) .auddy-ad-routes p {
+  color: white;
+}
+:where(.auddy-site) .auddy-ad-routes .auddy-btn {
+  background: white;
+  color: var(--auddy-navy);
+  border-color: white;
+}
+:where(.auddy-site) .auddy-extension .auddy-twogrid {
+  align-items: start;
+  row-gap: 1.5rem;
+}
+:where(.auddy-site) .auddy-extension .auddy-section .auddy-links {
+  margin-block-start: 0.85rem;
+}
+:where(.auddy-site) .auddy-extension main section {
+  overflow-wrap: break-word;
+}
+:where(.auddy-site) .auddy-extension .auddy-section [id] {
+  scroll-margin-top: 1rem;
+}
+@media (max-width: 720px) {
+  :where(.auddy-site) .auddy-editionhero.auddy-has-art,
+  :where(.auddy-site) .auddy-booking-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.auddy-site) .auddy-editionhero img {
+    max-height: 16rem;
+  }
+  :where(.auddy-site) .auddy-calendar iframe {
+    height: 710px;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-twogrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+:where(.auddy-site) .auddy-editionhero .auddy-event-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+:where(.auddy-site) .auddy-event-photo figcaption {
+  margin: 0.6rem 0 0;
+  color: var(--auddy-body);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}

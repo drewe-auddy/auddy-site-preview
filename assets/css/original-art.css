@@ -1,0 +1,70 @@
+/* Auddy gallery art is set intact so award lettering and cover details stay visible. */
+:where(.auddy-site) .auddy-extension .auddy-award-art-row {
+  display: flex;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 1rem;
+}
+:where(.auddy-site) .auddy-extension .auddy-award-art-row .auddy-award-image {
+  display: block;
+  width: auto;
+  max-width: min(100%, 10rem);
+  height: 12rem;
+  object-fit: contain;
+  object-position: bottom left;
+}
+:where(.auddy-site) .auddy-extension .auddy-award-art-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+  gap: 1.4rem 1.1rem;
+}
+:where(.auddy-site) .auddy-extension .auddy-award-art-grid a,
+:where(.auddy-site) .auddy-extension .auddy-award-art-grid button {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  align-items: flex-start;
+  text-align: left;
+  font-size: 0.94rem;
+  color: var(--auddy-navy);
+}
+:where(.auddy-site) .auddy-extension .auddy-award-art-grid .auddy-award-image {
+  display: block;
+  width: auto;
+  height: 10rem;
+  max-width: 100%;
+  object-fit: contain;
+}
+:where(.auddy-site) .auddy-extension .auddy-section .auddy-resource-cover,
+:where(.auddy-site) .auddy-extension .auddy-section .auddy-show-cover {
+  display: block;
+  margin: 0 0 1.05rem;
+  width: auto;
+  height: clamp(7rem, 16vw, 11rem);
+  max-width: 100%;
+  object-fit: contain;
+  object-position: left center;
+}
+:where(.auddy-site) .auddy-extension .auddy-section .auddy-card-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 21rem;
+  object-fit: contain;
+  object-position: left center;
+  margin-bottom: 1rem;
+}
+@media (max-width: 480px) {
+  :where(.auddy-site) .auddy-extension .auddy-award-art-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where(.auddy-site) .auddy-extension .auddy-award-art-grid .auddy-award-image {
+    height: auto;
+    width: 100%;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-award-art-row .auddy-award-image {
+    height: auto;
+    max-width: min(42%, 9rem);
+  }
+}

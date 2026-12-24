@@ -1,0 +1,406 @@
+@media screen and (max-width: 860px) {
+  /* Keep the menu usable in both tablet orientations, including short windows. */
+  :where(.auddy-site) .auddy-top.auddy-frame {
+    min-height: 3.75rem;
+    padding-block: 0.4rem;
+  }
+  :where(.auddy-site) .auddy-top .auddy-mobiletoggle,
+  :where(.auddy-site) .auddy-top .auddy-headercall {
+    font-size: 0.94rem;
+  }
+  :where(.auddy-site) .auddy-top .auddy-primarynav {
+    max-height: min(70vh, 39rem);
+    max-height: min(calc(100dvh - 7.75rem), 39rem);
+  }
+  :where(.auddy-site) .auddy-top .auddy-menu summary {
+    min-height: 48px;
+  }
+  :where(.auddy-site) .auddy-megacol .auddy-menu-entry {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  :where(.auddy-site) .auddy-booking-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.auddy-site) .auddy-calcfields label {
+    font-size: 0.875rem;
+  }
+  :where(.auddy-site) .auddy-calcfields input {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+}
+
+@media screen and (max-width: 660px) {
+  :where(.auddy-site) .auddy-frame {
+    --auddy-gutter: clamp(1rem, 4.6vw, 1.5rem);
+    width: calc(100% - 2 * var(--auddy-gutter));
+  }
+
+  :where(.auddy-site) .auddy-reviewin {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0 0.65rem;
+    min-height: 44px;
+    padding-block: 0;
+  }
+  :where(.auddy-site) .auddy-reviewin > label:first-child {
+    font-size: 0.81rem;
+    line-height: 1.25;
+  }
+  :where(.auddy-site) .auddy-reviewin > label:first-child span {
+    font: inherit;
+    font-weight: 400;
+  }
+  :where(.auddy-site) .auddy-review select {
+    width: 100%;
+    max-width: 100%;
+    min-height: 44px;
+    padding-inline: 0.54rem 1.1rem;
+    font-size: 1rem;
+    line-height: 1.24;
+  }
+
+  :where(.auddy-site) .auddy-top.auddy-frame {
+    gap: clamp(0.45rem, 2vw, 0.85rem);
+  }
+  :where(.auddy-site) .auddy-top .auddy-word img {
+    width: clamp(4.8rem, 22vw, 6.2rem);
+    height: auto;
+  }
+  :where(.auddy-site) .auddy-top .auddy-headercall {
+    padding-inline: 0.65rem;
+  }
+  :where(.auddy-site) .auddy-top .auddy-primarynav {
+    left: calc(0px - var(--auddy-gutter));
+    right: calc(0px - var(--auddy-gutter));
+  }
+  :where(.auddy-site) .auddy-top .auddy-menu summary {
+    padding-inline: var(--auddy-gutter);
+  }
+  :where(.auddy-site) .auddy-megapanel {
+    padding-inline: var(--auddy-gutter);
+  }
+
+  :where(.auddy-site) .auddy-extension .auddy-editionhero {
+    margin-inline: calc(0px - var(--auddy-gutter));
+    padding: clamp(1.55rem, 6vw, 2.4rem) var(--auddy-gutter);
+    gap: 1.2rem;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-editionhero h1,
+  :where(.auddy-site) .auddy-hero h1,
+  :where(.auddy-site) .auddy-homehero .auddy-homelead h1 {
+    font-size: clamp(2.05rem, 8.2vw, 3.12rem);
+    line-height: 1.06;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-editionhero .auddy-lead,
+  :where(.auddy-site) .auddy-goal p,
+  :where(.auddy-site) .auddy-practice p,
+  :where(.auddy-site) .auddy-usecase p,
+  :where(.auddy-site) .auddy-homelead .auddy-lead {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  :where(.auddy-site) .auddy-page-H .auddy-homelead h1 {
+    font-size: clamp(2.15rem, 8.9vw, 3.3rem);
+    line-height: 1.04;
+  }
+  :where(.auddy-site) .auddy-page-H .auddy-homehero {
+    padding-top: 1.6rem;
+  }
+  :where(.auddy-site) .auddy-page-H .auddy-quick {
+    font-size: 0.9rem;
+    line-height: 1.35;
+  }
+  :where(.auddy-site) .auddy-page-H .auddy-truststrip p {
+    font-size: 0.875rem;
+  }
+  :where(.auddy-site) .auddy-page-H .auddy-truststrip img {
+    height: 1.65rem;
+  }
+
+  /* Text gets the full card width, with the service icon beside the heading. */
+  :where(.auddy-site) .auddy-goal {
+    grid-template-columns: minmax(0, 1fr) clamp(3rem, 15vw, 4.2rem);
+    align-items: center;
+    gap: 0.55rem 0.8rem;
+  }
+  :where(.auddy-site) .auddy-goal > div {
+    display: contents;
+  }
+  :where(.auddy-site) .auddy-goal h3 {
+    grid-column: 1;
+    grid-row: 1;
+  }
+  :where(.auddy-site) .auddy-goal > img {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  :where(.auddy-site) .auddy-goal p,
+  :where(.auddy-site) .auddy-goal .auddy-links {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+  :where(.auddy-site) .auddy-goal h3 + p {
+    margin-top: 0;
+  }
+
+  :where(.auddy-site) .auddy-section > .auddy-textlink,
+  :where(.auddy-site) .auddy-usecase .auddy-textlink,
+  :where(.auddy-site) .auddy-mainaction .auddy-textlink,
+  :where(.auddy-site) .auddy-links .auddy-textlink,
+  :where(.auddy-site) .auddy-jumpnav a,
+  :where(.auddy-site) .auddy-videofigure figcaption a,
+  :where(.auddy-site) footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 0.94rem;
+  }
+  :where(.auddy-site) .auddy-links,
+  :where(.auddy-site) .auddy-jumpnav,
+  :where(.auddy-site) .auddy-videofigure figcaption {
+    row-gap: 0.1rem;
+  }
+  :where(.auddy-site) .auddy-section a.auddy-btn,
+  :where(.auddy-site) .auddy-closing .auddy-btn {
+    min-height: 44px;
+  }
+  :where(.auddy-site) footer.auddy-frame {
+    align-items: center;
+    gap: 0.25rem 1rem;
+  }
+  :where(.auddy-site) .auddy-watchcaption {
+    padding: 0 5% 4%;
+  }
+  :where(.auddy-site) .auddy-watchcaption .auddy-playcircle {
+    width: 44px;
+    height: 44px;
+    top: 36%;
+  }
+  :where(.auddy-site) .auddy-watchcaption strong {
+    font-size: clamp(1.25rem, 5.5vw, 1.65rem);
+  }
+  :where(.auddy-site) .auddy-mockrow,
+  :where(.auddy-site) .auddy-screenhead {
+    flex-wrap: wrap;
+    gap: 0.25rem 0.55rem;
+  }
+  :where(.auddy-site) .auddy-panel,
+  :where(.auddy-site) .auddy-editionhero > *,
+  :where(.auddy-site) .auddy-calendar,
+  :where(.auddy-site) .auddy-mockwindow,
+  :where(.auddy-site) .auddy-calc,
+  :where(.auddy-site) .auddy-calcresult > * {
+    min-width: 0;
+  }
+  :where(.auddy-site) .auddy-calcresult {
+    flex-wrap: wrap;
+  }
+  :where(.auddy-site) .auddy-calcresult > span {
+    flex: 1 1 10rem;
+  }
+}
+
+@media screen and (max-width: 420px) {
+  :where(.auddy-site) .auddy-calcfields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :where(.auddy-site) .auddy-usecase {
+    align-items: flex-start;
+  }
+  :where(.auddy-site) .auddy-tourcontrols button {
+    padding-inline: 0.25rem;
+  }
+}
+
+@media screen and (max-width: 355px) {
+  :where(.auddy-site) .auddy-reviewin > label:first-child {
+    font-size: 0;
+  }
+  :where(.auddy-site) .auddy-reviewin > label:first-child span {
+    font-size: 0.81rem;
+  }
+}
+@media screen and (max-width: 860px) {
+  :where(.auddy-site) .auddy-review select {
+    -webkit-appearance: none;
+    appearance: none;
+    min-height: 44px;
+    min-width: 0;
+    text-overflow: ellipsis;
+    background-image:
+      linear-gradient(45deg, transparent 50%, currentColor 50%),
+      linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-size: 0.32rem 0.32rem;
+    background-repeat: no-repeat;
+    background-position:
+      right 0.55rem center,
+      right 0.25rem center;
+  }
+}
+@media screen and (max-width: 660px) {
+  /* WebKit can count a long native option label outside the select's painted box. */
+  :where(.auddy-site) .auddy-reviewin {
+    overflow: clip;
+  }
+  :where(.auddy-site) .auddy-review select {
+    display: block;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  :where(.auddy-site) .auddy-review select:focus-visible {
+    outline-offset: -3px;
+  }
+}
+
+/* Main content and touch controls stay in reading order at smaller widths. */
+@media screen and (max-width: 860px) {
+  :where(.auddy-site) .auddy-top.auddy-frame {
+    min-height: 4.5rem;
+  }
+  :where(.auddy-site) .auddy-top .auddy-headercall {
+    border-radius: 3rem;
+    padding-inline: 1.05rem;
+  }
+  :where(.auddy-site) .auddy-top .auddy-mobiletoggle {
+    padding: 0.55rem 0.35rem;
+  }
+  :where(.auddy-site) .auddy-top nav.auddy-primarynav {
+    max-height: min(76dvh, calc(100dvh - 5rem));
+  }
+  :where(.auddy-site) .auddy-megacol a.auddy-menu-entry,
+  :where(.auddy-site) .auddy-megacol button.auddy-menu-entry {
+    font-size: 1rem;
+    min-height: 44px;
+  }
+  :where(.auddy-site) .auddy-editionhero .auddy-lead + .auddy-links {
+    margin-top: 1.35rem;
+  }
+  :where(.auddy-site) .auddy-editionhero .auddy-links,
+  :where(.auddy-site) .auddy-mainaction,
+  :where(.auddy-site) .auddy-jumpnav {
+    align-items: center;
+    row-gap: 0.75rem;
+  }
+  :where(.auddy-site) .auddy-editionhero .auddy-btn,
+  :where(.auddy-site) .auddy-hero .auddy-btn,
+  :where(.auddy-site) .auddy-closing .auddy-btn,
+  :where(.auddy-site) .auddy-platformhero .auddy-btn {
+    max-width: 100%;
+    min-height: 44px;
+    border-radius: 2rem;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-editionhero h1,
+  :where(.auddy-site) .auddy-hero h1 {
+    text-wrap: pretty;
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-panel,
+  :where(.auddy-site) .auddy-hero figure,
+  :where(.auddy-site) .auddy-extension .auddy-section > *,
+  :where(.auddy-site) .auddy-usecase > *,
+  :where(.auddy-site) .auddy-unit {
+    min-width: 0;
+  }
+  :where(.auddy-site) .auddy-section .auddy-links a,
+  :where(.auddy-site) .auddy-mainaction a,
+  :where(.auddy-site) .auddy-usecase .auddy-textlink,
+  :where(.auddy-site) .auddy-jumpnav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    max-width: 100%;
+  }
+  :where(.auddy-site) .auddy-reviewin {
+    min-height: 48px;
+    padding-inline: 0.15rem;
+  }
+  :where(.auddy-site) footer.auddy-frame {
+    flex-wrap: wrap;
+  }
+}
+@media screen and (max-width: 660px) {
+  :where(.auddy-site) .auddy-extension .auddy-editionhero .auddy-lead,
+  :where(.auddy-site) .auddy-section .auddy-panel p,
+  :where(.auddy-site) .auddy-section .auddy-unit p,
+  :where(.auddy-site) .auddy-section .auddy-usecase p {
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-editionhero,
+  :where(.auddy-site) .auddy-hero {
+    row-gap: 1.65rem;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-editionhero .auddy-btn,
+  :where(.auddy-site) .auddy-hero .auddy-btn,
+  :where(.auddy-site) .auddy-platformhero .auddy-btn {
+    padding: 0.85rem 1.15rem;
+  }
+  :where(.auddy-site) .auddy-hero h1,
+  :where(.auddy-site) .auddy-extension .auddy-editionhero h1 {
+    margin-bottom: 0.48em;
+  }
+  :where(.auddy-site) .auddy-hero img {
+    max-height: 15rem;
+    object-fit: contain;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-section > h2,
+  :where(.auddy-site) .auddy-section h2 {
+    text-wrap: pretty;
+    line-height: 1.13;
+  }
+  :where(.auddy-site) .auddy-top .auddy-headercall {
+    padding-inline: 0.9rem;
+  }
+  :where(.auddy-site) .auddy-section .auddy-links {
+    gap: 0.2rem 1.2rem;
+  }
+  :where(.auddy-site) .auddy-panel .auddy-links {
+    margin-top: 0.7rem;
+  }
+  :where(.auddy-site) .auddy-section .auddy-links a,
+  :where(.auddy-site) .auddy-mainaction a,
+  :where(.auddy-site) .auddy-usecase .auddy-textlink {
+    line-height: 1.4;
+  }
+  :where(.auddy-site) .auddy-section .auddy-links .auddy-btn,
+  :where(.auddy-site) .auddy-hero .auddy-btn,
+  :where(.auddy-site) .auddy-editionhero .auddy-btn,
+  :where(.auddy-site) .auddy-closing .auddy-btn {
+    text-align: center;
+    justify-content: center;
+  }
+  :where(.auddy-site) footer.auddy-frame {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 1rem;
+    padding: 2.15rem 0;
+  }
+  :where(.auddy-site) footer.auddy-frame .auddy-word {
+    grid-column: 1/-1;
+  }
+  :where(.auddy-site) footer.auddy-frame .auddy-word {
+    margin-bottom: 0.65rem;
+  }
+  :where(.auddy-site) footer.auddy-frame .auddy-word img {
+    width: 6.1rem;
+  }
+}
+@media screen and (max-width: 355px) {
+  :where(.auddy-site) .auddy-top .auddy-headercall {
+    padding-inline: 0.73rem;
+  }
+  :where(.auddy-site) .auddy-top .auddy-mobiletoggle,
+  :where(.auddy-site) .auddy-top .auddy-headercall {
+    font-size: 0.89rem;
+  }
+  :where(.auddy-site) .auddy-section h2 {
+    font-size: 1.6rem;
+  }
+  :where(.auddy-site) .auddy-extension .auddy-editionhero h1,
+  :where(.auddy-site) .auddy-hero h1 {
+    font-size: 1.92rem;
+  }
+}

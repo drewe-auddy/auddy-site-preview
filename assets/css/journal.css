@@ -1,0 +1,937 @@
+/* Auddy journal. Scope the index and the reader to their container in the theme. */
+:where(.auddy-site) .aj {
+  --aj-ink: #10102e;
+  --aj-body: #313143;
+  --aj-warm: #c3223a;
+  --aj-hot: #ff3344;
+  --aj-rule: #dcdde4;
+  --aj-dim: #575969;
+  --aj-paper: #f6f6f9;
+  --aj-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --aj-width: 42rem;
+  --aj-cover-radius: clamp(0.8rem, 1.7vw, 1.45rem);
+  font-family: var(--aj-font);
+  color: var(--aj-ink);
+  margin: 0 auto;
+  line-height: 1.5;
+  max-width: 78.5rem;
+  text-align: left;
+  overflow-wrap: break-word;
+}
+:where(.auddy-site) .aj,
+:where(.auddy-site) .aj *,
+:where(.auddy-site) .aj *::before,
+:where(.auddy-site) .aj *::after {
+  box-sizing: border-box;
+}
+:where(.auddy-site) .aj.aj-wp {
+  width: min(88.5%, 78.5rem);
+  padding-block: 1rem 4rem;
+}
+:where(.auddy-site) .aj [hidden] {
+  display: none !important;
+}
+:where(.auddy-site) .aj :where(a, button) {
+  font: inherit;
+  color: inherit;
+  text-decoration: none;
+}
+:where(.auddy-site) .aj :is(a, button, [tabindex]):focus-visible {
+  outline: 3px solid var(--aj-warm);
+  outline-offset: 4px;
+}
+:where(.auddy-site) .aj :where(h1, h2, h3, p, figure, dl, dd) {
+  padding: 0;
+  margin: 0;
+}
+:where(.auddy-site) .aj :is(h1, h2, h3) {
+  font-family: var(--aj-font);
+  font-weight: 700;
+  color: inherit;
+  text-align: left;
+  text-wrap: balance;
+}
+:where(.auddy-site) .aj .auddy-full-stop {
+  color: var(--aj-hot);
+}
+:where(.auddy-site) .aj .aj-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+:where(.auddy-site) .aj .aj-banner {
+  position: relative;
+  padding: clamp(2rem, 3.7vw, 4rem) 0 clamp(1.75rem, 3vw, 3rem);
+}
+:where(.auddy-site) .aj .aj-banner .auddy-eyebrow,
+:where(.auddy-site) .aj .aj-topic {
+  color: var(--aj-warm);
+  font-size: 0.86rem;
+  line-height: 1.38;
+  font-weight: 700;
+  letter-spacing: 0.072em;
+  text-transform: uppercase;
+}
+:where(.auddy-site) .aj .aj-banner h1 {
+  margin: 0.19em 0 0;
+  font-size: clamp(2.55rem, 5.15vw, 5rem);
+  letter-spacing: -0.048em;
+  line-height: 1.05;
+}
+:where(.auddy-site) .aj .aj-filters {
+  display: flex;
+  gap: 0.5rem clamp(0.6rem, 2.7vw, 3.6rem);
+  flex-wrap: wrap;
+  border-block: 1px solid var(--aj-rule);
+  align-items: stretch;
+  justify-content: flex-start;
+  padding-inline: 0.1rem;
+}
+:where(.auddy-site) .aj .aj-filters :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin: 0;
+  appearance: none;
+  cursor: pointer;
+  font-size: clamp(0.97rem, 1.16vw, 1.125rem);
+  line-height: 1.35;
+  font-weight: 600;
+  min-height: 3.85rem;
+  text-align: center;
+  padding: 0.75rem 0.15rem;
+  letter-spacing: -0.012em;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  color: var(--aj-dim);
+  text-decoration: none;
+}
+:where(.auddy-site) .aj .aj-filters :is(a, button)::after {
+  content: '';
+  position: absolute;
+  height: 3px;
+  background: transparent;
+  inset: auto 0 -1px;
+}
+:where(.auddy-site) .aj .aj-filters :is([aria-pressed='true'], [aria-current='page'], a:hover, button:hover) {
+  color: var(--aj-ink);
+}
+:where(.auddy-site) .aj .aj-filters :is([aria-pressed='true'], [aria-current='page'])::after {
+  background: var(--aj-hot);
+}
+:where(.auddy-site) .aj .aj-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(2.6rem, 4.7vw, 4.5rem) clamp(1.4rem, 2.5vw, 2.5rem);
+  margin: clamp(1.7rem, 3.2vw, 3.3rem) 0 clamp(3rem, 6vw, 6rem);
+  padding: 0;
+}
+:where(.auddy-site) .aj article.aj-post {
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  box-shadow: none;
+  background: none;
+  border: none;
+}
+:where(.auddy-site) .aj .aj-grid .aj-post-link {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  margin: 0;
+  gap: 1.35rem;
+  align-items: stretch;
+  text-decoration: none;
+  color: var(--aj-ink);
+  text-align: left;
+}
+:where(.auddy-site) .aj .aj-caption {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  flex: 1 1 auto;
+}
+:where(.auddy-site) .aj .aj-cover {
+  display: block;
+  aspect-ratio: 1.68;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: var(--aj-cover-radius);
+  background: #f3f4f7;
+  width: 100%;
+  flex-shrink: 0;
+}
+:where(.auddy-site) .aj .aj-cover img {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-cutout {
+  background-color: #f4f4f7;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-cutout img {
+  object-fit: contain;
+  object-position: center bottom;
+  height: 95%;
+  top: auto;
+  z-index: 1;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-cutout::before,
+:where(.auddy-site) .aj .aj-cover.auddy-mark::before {
+  content: '';
+  position: absolute;
+  inset: 17% 22% -18% 21%;
+  border-radius: 37% 63% 64% 36%/47% 43% 57% 53%;
+  background: #ff3b4e;
+  transform: rotate(-13deg);
+}
+:where(.auddy-site) .aj .aj-cover.auddy-cutout::after,
+:where(.auddy-site) .aj .aj-cover.auddy-mark::after {
+  content: '';
+  position: absolute;
+  inset: 29% -7% 17% -8%;
+  border: 2px solid #ff3344;
+  border-radius: 50%;
+  transform: rotate(-16deg);
+  z-index: 2;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-frost::before {
+  background: #cbcde0;
+  transform: rotate(23deg);
+}
+:where(.auddy-site) .aj .aj-cover.auddy-frost::after {
+  transform: rotate(11deg);
+  z-index: 0;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-coin {
+  background: #151530;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-coin::before {
+  background: #ff3b4e;
+  inset: 6% 23% 12% 29%;
+  transform: rotate(41deg);
+}
+:where(.auddy-site) .aj .aj-cover.auddy-coin::after {
+  border-color: white;
+  z-index: 0;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-coin img {
+  height: 91%;
+  bottom: 4%;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-mark img {
+  width: 50%;
+  margin: auto;
+  object-fit: contain;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-mark::before {
+  background: #dedfeb;
+  inset: 64% -30% -70% 5%;
+  transform: rotate(-18deg);
+}
+:where(.auddy-site) .aj .aj-cover.auddy-mark::after {
+  inset: -40% -20% 55% -20%;
+  transform: rotate(10deg);
+}
+:where(.auddy-site) .aj .aj-grid .aj-topic {
+  font-size: 0.78rem;
+}
+:where(.auddy-site) .aj .aj-grid .aj-post h2 {
+  font-size: clamp(1.46rem, 2vw, 2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.13;
+  margin: 0.4em 0 0.48em;
+  text-wrap: pretty;
+}
+:where(.auddy-site) .aj .aj-grid .aj-caption p.aj-deck {
+  color: var(--aj-body);
+  line-height: 1.5;
+  font-size: clamp(1rem, 1.12vw, 1.12rem);
+  margin: 0 0 1.1rem;
+  letter-spacing: -0.008em;
+}
+:where(.auddy-site) .aj .aj-stamp {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  line-height: 1.5;
+  font-size: 0.94rem;
+  color: var(--aj-dim);
+  margin-top: auto;
+}
+:where(.auddy-site) .aj .aj-feature {
+  grid-column: 1 / -1;
+  padding-bottom: clamp(2rem, 3.9vw, 3.6rem) !important;
+  border-bottom: 1px solid var(--aj-rule) !important;
+}
+:where(.auddy-site) .aj .aj-grid .aj-feature .aj-post-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(1.9rem, 4.6vw, 5rem);
+}
+:where(.auddy-site) .aj .aj-grid .aj-feature .aj-cover {
+  aspect-ratio: 1.66;
+}
+:where(.auddy-site) .aj .aj-grid .aj-feature h2 {
+  font-size: clamp(2rem, 3.18vw, 3.44rem);
+  line-height: 1.08;
+  letter-spacing: -0.042em;
+  text-wrap: balance;
+  margin: 0.34em 0 0.38em;
+}
+:where(.auddy-site) .aj .aj-grid .aj-feature .aj-topic {
+  font-size: 0.86rem;
+}
+:where(.auddy-site) .aj .aj-grid .aj-feature p.aj-deck {
+  font-size: clamp(1.08rem, 1.4vw, 1.32rem);
+  margin-bottom: 1.3rem;
+}
+:where(.auddy-site) .aj .aj-grid .aj-post-link:hover h2,
+:where(.auddy-site) .aj .aj-next .aj-next-link:hover {
+  color: var(--aj-warm);
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  :where(.auddy-site) .aj .aj-post-link:hover .aj-cover img {
+    transform: scale(1.035);
+  }
+}
+:where(.auddy-site) .aj .aj-pagination {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-top: 2.5rem;
+}
+:where(.auddy-site) .aj .aj-pagination .page-numbers {
+  font-size: 1rem;
+  padding: 0.65rem 1rem;
+  line-height: 1.35;
+  min-width: 2.75rem;
+  border: 1px solid var(--aj-rule);
+  border-radius: 2rem;
+  text-align: center;
+  color: var(--aj-ink);
+  text-decoration: none;
+}
+:where(.auddy-site) .aj .aj-pagination :is(.current, a:hover) {
+  background: var(--aj-ink);
+  color: white;
+}
+:where(.auddy-site) .aj .aj-trail,
+:where(.auddy-site) .aj .aj-end {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.85rem;
+  letter-spacing: 0;
+  color: var(--aj-dim);
+  font-size: 1rem;
+  line-height: 1.45;
+  font-weight: 500;
+}
+:where(.auddy-site) .aj .aj-trail {
+  margin: 0 0 1.7rem;
+}
+:where(.auddy-site) .aj .aj-trail span {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+:where(.auddy-site) .aj .aj-trail span::before {
+  content: '';
+  width: 0.37rem;
+  height: 0.37rem;
+  flex: none;
+  border-radius: 50%;
+  background: var(--aj-hot);
+}
+:where(.auddy-site) .aj .aj-trail a,
+:where(.auddy-site) .aj .aj-end a {
+  font-weight: 650;
+  color: var(--aj-ink);
+  text-decoration: underline;
+  text-decoration-color: var(--aj-hot);
+  text-underline-offset: 0.27em;
+  text-decoration-thickness: 2px;
+}
+:where(.auddy-site) .aj .aj-reader {
+  padding-top: clamp(1.4rem, 3.2vw, 3.5rem);
+  margin: 0;
+  box-shadow: none;
+}
+:where(.auddy-site) .aj .aj-heading,
+:where(.auddy-site) .aj .aj-copy,
+:where(.auddy-site) .aj .aj-end {
+  margin-inline: auto;
+  max-width: var(--aj-width);
+}
+:where(.auddy-site) .aj .aj-heading h1,
+:where(.auddy-site) .aj.aj-detail h1 {
+  font-size: clamp(2.38rem, 4vw, 3.72rem);
+  letter-spacing: -0.045em;
+  line-height: 1.07;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+  margin: 0.28em 0 0.38em;
+}
+:where(.auddy-site) .aj .aj-heading .aj-stamp {
+  font-size: 1rem;
+}
+:where(.auddy-site) .aj .aj-reader > .aj-cover {
+  margin: clamp(1.6rem, 2.5vw, 2.35rem) auto;
+  max-width: 47.5rem;
+  aspect-ratio: 2.36;
+}
+:where(.auddy-site) .aj .aj-reader > .aj-cover.auddy-cutout::before {
+  inset: 16% 27% -27% 31%;
+}
+:where(.auddy-site) .aj .aj-copy {
+  margin-block: 2.25rem 3.35rem;
+  color: var(--aj-body);
+  overflow-wrap: anywhere;
+}
+:where(.auddy-site) .aj .aj-copy p:not(.auddy-eyebrow, .auddy-lead),
+:where(.auddy-site) .aj .aj-copy :is(li, blockquote) {
+  font:
+    400 clamp(1.19rem, 1.025rem + 0.37vw, 1.35rem)/1.66 Georgia,
+    'Times New Roman',
+    serif;
+  letter-spacing: 0;
+  color: inherit;
+  max-width: none;
+  text-wrap: pretty;
+}
+:where(.auddy-site) .aj .aj-copy p:not(.auddy-eyebrow, .auddy-lead) {
+  margin: 0 0 1.14em;
+}
+:where(.auddy-site) .aj .aj-copy :is(ol, ul) {
+  margin: 1rem 0 1.6rem;
+  padding-left: 1.48em;
+}
+:where(.auddy-site) .aj .aj-copy li + li {
+  margin-top: 0.68em;
+}
+:where(.auddy-site) .aj .aj-copy li::marker {
+  color: var(--aj-warm);
+}
+:where(.auddy-site) .aj .aj-copy h2 {
+  font-size: clamp(1.72rem, 2.4vw, 2.23rem);
+  margin: 1.62em 0 0.58em;
+  letter-spacing: -0.034em;
+  line-height: 1.16;
+  color: var(--aj-ink);
+  max-width: none;
+}
+:where(.auddy-site) .aj .aj-copy h3 {
+  font-size: clamp(1.32rem, 1.6vw, 1.6rem);
+  margin: 1.6em 0 0.5em;
+  line-height: 1.24;
+  color: var(--aj-ink);
+  letter-spacing: -0.018em;
+}
+:where(.auddy-site) .aj .aj-copy > :first-child {
+  margin-top: 0;
+}
+:where(.auddy-site) .aj .aj-copy a:not(.auddy-btn) {
+  color: inherit;
+  text-decoration-line: underline;
+  text-decoration-color: var(--aj-warm);
+  text-decoration-thickness: 0.075em;
+  text-underline-offset: 0.16em;
+}
+:where(.auddy-site) .aj .aj-copy a:not(.auddy-btn):hover,
+:where(.auddy-site) .aj .aj-trail a:hover,
+:where(.auddy-site) .aj .aj-end a:hover {
+  color: var(--aj-warm);
+}
+:where(.auddy-site) .aj .aj-copy :is(figure, .wp-block-table) {
+  width: 100%;
+  margin: 2rem 0;
+  overflow: auto;
+}
+:where(.auddy-site) .aj .aj-copy :is(iframe, img, video) {
+  max-width: 100%;
+}
+:where(.auddy-site) .aj .aj-copy img {
+  height: auto;
+}
+:where(.auddy-site) .aj .aj-copy blockquote {
+  border-left: 3px solid var(--aj-hot);
+  margin: 2rem 0;
+  padding-left: 1.4rem;
+}
+:where(.auddy-site) .aj .aj-copy table {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: auto;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+:where(.auddy-site) .aj .aj-copy :is(td, th) {
+  text-align: left;
+  vertical-align: top;
+  padding: 1rem 0.85rem;
+  border-bottom: 1px solid var(--aj-rule);
+  min-width: 8rem;
+}
+:where(.auddy-site) .aj .aj-copy th {
+  background: var(--aj-ink);
+  color: #fff;
+}
+:where(.auddy-site) .aj .aj-copy tr:nth-child(even) {
+  background: var(--aj-paper);
+}
+:where(.auddy-site) .aj .aj-end {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--aj-rule);
+  gap: 1rem 1.5rem;
+}
+:where(.auddy-site) .aj .aj-end :last-child {
+  margin-left: auto;
+}
+:where(.auddy-site) .aj .aj-next {
+  margin: clamp(2.8rem, 6.3vw, 6rem) auto 3rem;
+  padding-top: 2.25rem;
+  border-top: 1px solid var(--aj-rule);
+}
+:where(.auddy-site) .aj .aj-next h2 {
+  font-size: clamp(2rem, 2.6vw, 2.75rem);
+  margin: 0 0 1.5rem;
+}
+:where(.auddy-site) .aj .aj-next > div {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+}
+:where(.auddy-site) .aj .aj-next .aj-next-link {
+  padding: 1.7rem 2rem;
+  background: var(--aj-paper);
+  border-radius: 1rem;
+  text-align: left;
+  font-weight: 650;
+  color: var(--aj-ink);
+  font-size: clamp(1.18rem, 1.6vw, 1.6rem);
+  line-height: 1.27;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+  text-decoration: none;
+}
+@media (max-width: 999px) {
+  :where(.auddy-site) .aj .aj-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  :where(.auddy-site) .aj .aj-grid .aj-feature .aj-post-link {
+    grid-template-columns: 1fr 1.2fr;
+    gap: 1.75rem;
+  }
+  :where(.auddy-site) .aj .aj-grid .aj-feature .aj-cover {
+    aspect-ratio: 1.08;
+  }
+  :where(.auddy-site) .aj .aj-filters {
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    border: 0;
+  }
+  :where(.auddy-site) .aj .aj-filters :is(button, a) {
+    background: var(--aj-paper);
+    color: var(--aj-ink);
+    border-radius: 2rem;
+    font-size: 0.96rem;
+    padding: 0.6rem 0.95rem;
+    min-height: 2.8rem;
+  }
+  :where(.auddy-site) .aj .aj-filters :is([aria-pressed='true'], [aria-current='page']) {
+    color: #fff;
+    background: var(--aj-ink);
+  }
+  :where(.auddy-site) .aj .aj-filters :is(button, a)::after {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  :where(.auddy-site) .aj.aj-wp {
+    width: 90%;
+  }
+  :where(.auddy-site) .aj .aj-grid .aj-feature .aj-post-link {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  :where(.auddy-site) .aj .aj-grid .aj-feature .aj-cover,
+  :where(.auddy-site) .aj .aj-reader > .aj-cover {
+    aspect-ratio: 1.79;
+  }
+  :where(.auddy-site) .aj .aj-next > div {
+    grid-template-columns: 1fr;
+    gap: 0.9rem;
+  }
+  :where(.auddy-site) .aj .aj-next .aj-next-link {
+    padding: 1.25rem 1.45rem;
+  }
+  :where(.auddy-site) .aj .aj-end :last-child {
+    margin-left: 0;
+  }
+  :where(.auddy-site) .aj .aj-banner {
+    padding: 1.6rem 0;
+  }
+  :where(.auddy-site) .aj .aj-heading h1,
+  :where(.auddy-site) .aj.aj-detail h1 {
+    font-size: clamp(2.08rem, 8.3vw, 3.18rem);
+  }
+  :where(.auddy-site) .aj .aj-reader .aj-trail {
+    margin-bottom: 1.32rem;
+    font-size: 0.95rem;
+  }
+  :where(.auddy-site) .aj .aj-copy {
+    margin: 1.65rem auto 2.1rem;
+  }
+  :where(.auddy-site) .aj .aj-copy p:not(.auddy-eyebrow, .auddy-lead),
+  :where(.auddy-site) .aj .aj-copy :is(li, blockquote) {
+    font-size: 1.19rem;
+    line-height: 1.62;
+  }
+}
+@media (max-width: 570px) {
+  :where(.auddy-site) .aj .aj-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  :where(.auddy-site) .aj .aj-grid .aj-feature h2,
+  :where(.auddy-site) .aj .aj-grid .aj-post h2 {
+    font-size: clamp(1.58rem, 6.7vw, 2.17rem);
+    margin: 0.33em 0 0.44em;
+  }
+  :where(.auddy-site) .aj .aj-grid .aj-feature p.aj-deck {
+    font-size: 1rem;
+    margin-bottom: 1.05rem;
+  }
+  :where(.auddy-site) .aj .aj-grid .aj-post-link {
+    gap: 1.05rem;
+  }
+  :where(.auddy-site) .aj .aj-filters :is(a, button) {
+    font-size: 0.92rem;
+    padding: 0.5rem 0.86rem;
+  }
+  :where(.auddy-site) .aj .aj-filters {
+    gap: 0.45rem 0.36rem;
+  }
+  :where(.auddy-site) .aj .aj-banner h1 {
+    font-size: clamp(2.1rem, 9.4vw, 3rem);
+    max-width: 14ch;
+  }
+  :where(.auddy-site) .aj .aj-feature {
+    border-bottom: none !important;
+    padding-bottom: 0 !important;
+  }
+  :where(.auddy-site) .aj .aj-stamp {
+    font-size: 0.91rem;
+  }
+}
+
+/* Profiles, recognition, production stories and recordings in the private review. */
+:where(.auddy-site) .aj.aj-detail {
+  max-width: 67rem;
+  padding-top: clamp(1.35rem, 3vw, 3.25rem);
+}
+:where(.auddy-site) .aj.aj-detail .aj-trail {
+  margin-bottom: clamp(2rem, 4vw, 3.75rem);
+}
+:where(.auddy-site) .aj .aj-bio,
+:where(.auddy-site) .aj .aj-award,
+:where(.auddy-site) .aj .aj-story {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.42fr);
+  gap: clamp(2rem, 6vw, 6.3rem);
+}
+:where(.auddy-site) .aj .aj-story {
+  grid-template-columns: 1.3fr 0.8fr;
+}
+:where(.auddy-site) .aj .aj-story img,
+:where(.auddy-site) .aj .aj-award img {
+  width: 100%;
+  display: block;
+  height: auto;
+  border-radius: 1rem;
+}
+:where(.auddy-site) .aj .aj-award img {
+  max-height: 29rem;
+  object-fit: contain;
+}
+:where(.auddy-site) .aj .aj-portrait {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  isolation: isolate;
+  position: relative;
+}
+:where(.auddy-site) .aj .aj-portrait::before {
+  content: '';
+  position: absolute;
+  inset: 4% 12% 5% 3%;
+  z-index: -1;
+  border-radius: 34% 66% 59% 41%/48% 48% 52% 52%;
+  background: var(--aj-hot);
+  transform: rotate(-20deg);
+}
+:where(.auddy-site) .aj .aj-portrait::after {
+  content: '';
+  position: absolute;
+  inset: 26% -4%;
+  border-radius: 50%;
+  transform: rotate(30deg);
+  border: 2px solid var(--aj-hot);
+  z-index: -1;
+}
+:where(.auddy-site) .aj .aj-portrait img {
+  border-radius: 50%;
+  width: min(72%, 14rem);
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+:where(.auddy-site) .aj.aj-detail :is(.aj-bio, .aj-award, .aj-story) p:not(.auddy-eyebrow),
+:where(.auddy-site) .aj .aj-talk .aj-heading p:not(.auddy-eyebrow) {
+  font-size: clamp(1.105rem, 1.36vw, 1.3rem);
+  line-height: 1.56;
+  color: var(--aj-body);
+  margin-top: 1.1rem;
+}
+:where(.auddy-site) .aj .aj-award dl {
+  margin: 1.75rem 0;
+}
+:where(.auddy-site) .aj .aj-award dl div {
+  padding: 0.85rem 0;
+  display: grid;
+  grid-template-columns: 7.6rem 1fr;
+  gap: 1rem;
+  border-top: 1px solid var(--aj-rule);
+  align-items: baseline;
+}
+:where(.auddy-site) .aj .aj-award dl div:last-child {
+  border-bottom: 1px solid var(--aj-rule);
+}
+:where(.auddy-site) .aj .aj-award dt,
+:where(.auddy-site) .aj.aj-detail .aj-copy p.aj-note {
+  color: var(--aj-dim);
+  font: 400 1rem/1.5 var(--aj-font);
+  letter-spacing: 0;
+}
+:where(.auddy-site) .aj .aj-award dd {
+  font-weight: 650;
+}
+:where(.auddy-site) .aj .aj-story + .aj-copy {
+  margin-top: clamp(2.5rem, 5vw, 5rem);
+}
+:where(.auddy-site) .aj .aj-measures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.1rem;
+}
+:where(.auddy-site) .aj .aj-measures > div {
+  background: var(--aj-paper);
+  border-radius: 1rem;
+  padding: 1.55rem;
+}
+:where(.auddy-site) .aj .aj-measures dt {
+  font-size: clamp(1.6rem, 2.3vw, 2.15rem);
+  font-weight: 700;
+  color: var(--aj-ink);
+  letter-spacing: -0.035em;
+}
+:where(.auddy-site) .aj .aj-measures dd {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+:where(.auddy-site) .aj .aj-player {
+  margin: 2rem auto;
+  max-width: 50rem;
+}
+:where(.auddy-site) .aj .aj-player :is(audio, .aj-video) {
+  display: block;
+  width: 100%;
+  margin-bottom: 1rem;
+}
+:where(.auddy-site) .aj .aj-player audio {
+  max-width: var(--aj-width);
+  margin-inline: auto;
+}
+:where(.auddy-site) .aj .aj-player:has(audio) {
+  max-width: var(--aj-width);
+}
+:where(.auddy-site) .aj .aj-player .aj-video {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  justify-content: center;
+  align-items: center;
+  aspect-ratio: 16/9;
+  background: #10102e url('../images/brand-navy.webp') center/cover;
+  color: #fff;
+  border-radius: 1rem;
+  overflow: hidden;
+}
+:where(.auddy-site) .aj .aj-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  flex: 1;
+}
+:where(.auddy-site) .aj .aj-video button {
+  display: inline-flex;
+  gap: 0.75rem;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  color: var(--aj-ink);
+  font-weight: 600;
+  cursor: pointer;
+  border-radius: 4rem;
+  background: white;
+  border: none;
+}
+:where(.auddy-site) .aj .aj-video button span {
+  border-left: 0.82rem solid #d11830;
+  border-block: 0.6rem solid transparent;
+}
+:where(.auddy-site) .aj .aj-video small {
+  font-size: 0.9rem;
+  text-align: center;
+  padding-inline: 1rem;
+}
+@media (max-width: 740px) {
+  :where(.auddy-site) .aj .aj-bio,
+  :where(.auddy-site) .aj .aj-award,
+  :where(.auddy-site) .aj .aj-story {
+    grid-template-columns: 1fr;
+    gap: 1.65rem;
+  }
+  :where(.auddy-site) .aj .aj-portrait,
+  :where(.auddy-site) .aj .aj-award figure,
+  :where(.auddy-site) .aj .aj-story img {
+    width: min(62%, 14rem);
+    margin: auto;
+  }
+  :where(.auddy-site) .aj .aj-award img {
+    max-height: 16rem;
+  }
+  :where(.auddy-site) .aj .aj-award dl div {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+  :where(.auddy-site) .aj .aj-measures {
+    gap: 0.65rem;
+  }
+  :where(.auddy-site) .aj .aj-measures > div {
+    padding: 1rem;
+  }
+  :where(.auddy-site) .aj .aj-next {
+    margin-bottom: 1.5rem;
+  }
+}
+@media (max-width: 390px) {
+  :where(.auddy-site) .aj .aj-measures {
+    grid-template-columns: 1fr;
+  }
+}
+:where(.auddy-site) .aj .aj-cover.auddy-cutout:not(.auddy-coin) img {
+  bottom: -3%;
+  height: 99%;
+}
+:where(.auddy-site) .aj .aj-cover.auddy-blush::after {
+  z-index: 0;
+}
+@media (max-width: 999px) {
+  :where(.auddy-site) .aj .aj-filters :is(button[aria-pressed='true'], a[aria-current='page']) {
+    color: white;
+    background: var(--aj-ink);
+  }
+}
+@media (max-width: 570px) {
+  :where(.auddy-site) .aj .aj-filters:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.45rem;
+  }
+  :where(.auddy-site) .aj .aj-filters :is(button, a) {
+    line-height: 1.22;
+    padding: 0.51rem 0.28rem;
+    min-height: 2.75rem;
+    font-size: clamp(0.875rem, 3.8vw, 0.95rem);
+    border-radius: 1rem;
+  }
+  :where(.auddy-site) .aj .aj-filters :is(button, a):first-child {
+    grid-column: 1/-1;
+  }
+}
+:where(.auddy-site) .aj.aj-wp .aj-signup {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1.45rem;
+  flex-wrap: wrap;
+  padding: clamp(1.65rem, 4.7vw, 4rem);
+  border-radius: 1.5rem;
+  background: var(--aj-ink);
+  color: white;
+  margin-top: 3rem;
+}
+:where(.auddy-site) .aj.aj-wp .aj-signup h2 {
+  font-size: clamp(2rem, 3.55vw, 3.5rem);
+  color: inherit;
+  margin: 0;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+:where(.auddy-site) .aj.aj-wp .aj-signup a {
+  padding: 0.85rem 1.5rem;
+  background: white;
+  border-radius: 2rem;
+  font-weight: 600;
+  color: var(--aj-ink);
+}
+:where(.auddy-site) .aj.aj-wp .aj-copy .kt-reading-time {
+  display: none;
+}
+:where(.auddy-site) .aj.aj-wp .aj-heading h1 {
+  color: var(--aj-ink);
+}
+:where(.auddy-site) .aj.aj-wp .aj-reader {
+  background: none;
+  border: none;
+  box-shadow: none;
+}
+
+/* Keep the award presentation and the text on the in-article graphics in view. */
+:where(.auddy-site) .aj .aj-cover.aj-award-photo img {
+  object-position: 50% 12%;
+}
+:where(.auddy-site) .aj .aj-reader > .aj-cover.aj-award-photo {
+  aspect-ratio: 4/3;
+  max-width: var(--aj-width);
+}
+:where(.auddy-site) .aj .aj-copy .aj-figure {
+  margin: clamp(1.5rem, 4vw, 2.5rem) auto;
+  border-radius: 0.6rem;
+  overflow: hidden;
+}
+:where(.auddy-site) .aj .aj-copy .aj-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+:where(.auddy-site) .aj .aj-copy .aj-portrait-photo {
+  max-width: 26rem;
+}
